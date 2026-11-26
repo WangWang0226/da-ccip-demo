@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+cache/
+out/
+node_modules/
+broadcast/
+runs/
+
+# Deployment files contain public addresses and are intentionally committed.
+!deployments/*.json

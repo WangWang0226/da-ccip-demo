@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-11-26T17:18:22.088Z",
+  "mode": "live-read-only",
+  "transfersSubmitted": 0,
+  "balances": {
+    "lobs": [
+      {
+        "id": 1,
+        "source": "990.0",
+        "destination": "10.0",
+        "nativeEth": "0.0996686946316963"
+      },
+      {
+        "id": 2,
+        "source": "990.0",
+        "destination": "10.0",
+        "nativeEth": "0.09966869463375262"
+      },
+      {
+        "id": 3,
+        "source": "990.0",
+        "destination": "10.0",
+        "nativeEth": "0.09966869463375262"
+      }
+    ],
+    "sourceBlock": 12217897,
+    "destinationBlock": 332934684,
+    "updatedAt": "2026-11-26T17:18:20.364Z"
+  },
+  "quotes": [
+    {
+      "lobId": 1,
+      "amount": "1",
+      "feeEth": "0.000331251950856849",
+      "maxFeeEth": "0.000397502341028219",
+      "maxGasEth": "0.000000000024936576",
+      "maxTotalEth": "0.000397502365964795"
+    },
+    {
+      "lobId": 2,
+      "amount": "1",
+      "feeEth": "0.000331251950856849",
+      "maxFeeEth": "0.000397502341028219",
+      "maxGasEth": "0.000000000024936576",
+      "maxTotalEth": "0.000397502365964795"
+    },
+    {
+      "lobId": 3,
+      "amount": "1",
+      "feeEth": "0.000331251950856849",
+      "maxFeeEth": "0.000397502341028219",
+      "maxGasEth": "0.000000000024936576",
+      "maxTotalEth": "0.000397502365964795"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Toronto USD cross-chain settlement console for Ethereum Sepolia and Arbitrum Sepolia.">
+  <title>Toronto USD · Settlement console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Toronto USD home"><span class="brand-mark">T</span><span>Toronto USD<span class="brand-sub">SETTLEMENT CONSOLE</span></span></a>
+    <div class="top-actions"><span class="network-label">CCIP · Testnet</span><button id="logout" class="quiet" hidden>Sign out</button></div>
+  </header>
+  <main>
+    <section id="login-panel" class="login-panel panel">
+      <div class="eyebrow">WELCOME TO THE DEMO</div>
+      <h1>One token.<br>Connected vaults.</h1>
+      <p>Move Toronto USD between Ethereum Sepolia and Arbitrum Sepolia, with a clear view of every LoB.</p>
+      <form id="login-form">
+        <label for="access-code">Demo access code</label>
+        <input id="access-code" name="access-code" type="password" autocomplete="current-password" required placeholder="Provided by your demo operator">
+        <button class="primary" type="submit" disabled>Open settlement console</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+      <p class="muted small">Use your browser. No wallet extension required.</p>
+    </section>
+
+    <div id="console" hidden>
+      <section class="page-title">
+        <div><div class="eyebrow">CROSS-CHAIN TREASURY</div><h1>Settlement, in view.</h1><p>Three lines of business. Two networks. One shared bridge.</p></div>
+        <div class="refresh-area"><button id="refresh" class="secondary">Refresh balances</button><span id="updated" class="muted small">Loading on-chain balances…</span></div>
+      </section>
+      <p id="global-error" class="notice error" role="alert" hidden></p>
+      <div class="workspace">
+        <section class="panel vault-panel" aria-labelledby="vault-heading">
+          <div class="panel-heading"><div><div class="eyebrow">VAULT BALANCES</div><h2 id="vault-heading">Across both networks</h2></div><span class="token-tag">TUSD</span></div>
+          <div class="chain-headings"><div><span class="chain-icon eth-icon">Ξ</span><span>Ethereum Sepolia<small>SOURCE · LOCK</small></span></div><span class="bridge-label">CCIP</span><div><span class="chain-icon arb-icon">A</span><span>Arbitrum Sepolia<small>DESTINATION · MINT</small></span></div></div>
+          <div id="vault-rows" class="vault-rows" aria-live="polite"></div>
+          <div class="vault-note"><span class="line-key"></span> Each LoB settles into its own destination vault.</div>
+        </section>
+
+        <aside class="panel transfer-panel" aria-labelledby="transfer-heading">
+          <div class="eyebrow">NEW TRANSFER</div><h2 id="transfer-heading">Move Toronto USD</h2>
+          <form id="transfer-form">
+            <label for="lob">Operate as</label><select id="lob" name="lob"></select>
+            <a id="admin-address" class="address" target="_blank" rel="noopener noreferrer"></a>
+            <label for="amount">Amount</label>
+            <div class="amount-wrap"><input id="amount" name="amount" type="text" inputmode="decimal" value="10" autocomplete="off" required aria-describedby="available"><span>TUSD</span></div>
+            <p id="available" class="muted small">Source vault balance: loading…</p>
+            <div class="route-summary"><span>From <strong>Ethereum Sepolia</strong></span><span>To <strong>Arbitrum Sepolia</strong></span></div>
+            <button id="quote-button" class="primary" type="submit">Review transfer</button>
+          </form>
+          <p id="transfer-error" class="error" role="alert"></p>
+          <button id="retry-request" class="secondary" hidden>Recover previous submission</button>
+          <div class="signing-note"><span class="check-icon">✓</span><span>Signed by your selected LoB.<br>Tokens come from its source vault.</span></div>
+        </aside>
+      </div>
+
+      <section class="panel activity-panel" aria-labelledby="activity-heading">
+        <div class="panel-heading"><div><div class="eyebrow">TRANSFER ACTIVITY</div><h2 id="activity-heading">From submission to settlement</h2></div><span id="activity-count" class="muted small"></span></div>
+        <div id="activity" aria-live="polite"><p class="empty">No transfers yet. Review a transfer to get started.</p></div>
+      </section>
+      <footer><span>Toronto USD · Multi-LoB settlement demo</span><span>On-chain settlement only. Bank reconciliation is outside this demo.</span></footer>
+    </div>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading">
+    <div class="eyebrow">CONFIRM TRANSFER</div><h2 id="confirm-heading">Ready to cross networks?</h2>
+    <p id="confirm-summary"></p>
+    <dl class="quote-details">
+      <div><dt>Destination</dt><dd>Arbitrum Sepolia</dd></div>
+      <div><dt>CCIP fee estimate</dt><dd id="quote-fee"></dd></div>
+      <div><dt>CCIP fee budget</dt><dd id="quote-max-fee"></dd></div>
+      <div><dt>Maximum source gas</dt><dd id="quote-gas"></dd></div>
+      <div class="total"><dt>Maximum total</dt><dd id="quote-total"></dd></div>
+    </dl>
+    <p class="small muted">ETH is paid by the selected LoB wallet. Unused CCIP fee is refunded. Approval expires after 3 minutes.</p>
+    <p id="confirm-error" class="error" role="alert"></p>
+    <div class="dialog-actions"><button id="cancel-confirm" class="secondary">Cancel</button><button id="confirm-transfer" class="primary">Confirm & send</button></div>
+  </dialog>
+</body>
+</html>

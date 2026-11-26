@@ -1,0 +1,26 @@
+{
+  "name": "da-ccip-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "forge build --deny warnings",
+    "test": "forge test && node --test test/*.test.mjs",
+    "config:check": "node script/check-config.mjs",
+    "e2e": "bash script/e2e.sh",
+    "start": "node server/start.mjs",
+    "test:web": "node --test test/server.test.mjs",
+    "test:ui": "playwright test",
+    "check:web:live": "node script/check-web.mjs",
+    "format": "forge fmt",
+    "format:check": "forge fmt --check"
+  },
+  "dependencies": {
+    "@chainlink/contracts": "1.5.0",
+    "@chainlink/contracts-ccip": "2.0.0",
+    "@openzeppelin/contracts": "5.3.0",
+    "ethers": "5.8.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

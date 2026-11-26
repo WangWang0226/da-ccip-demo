@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "runId": "phase6-2026-11-26",
+  "status": "complete",
+  "completedAt": "2026-11-26T16:27:38.643Z",
+  "tokenDecimals": 18,
+  "amountPerLoB": "10000000000000000000",
+  "sourceChainId": 11155111,
+  "destinationChainId": 421614,
+  "lane": {
+    "onRamp": "0x8dcf17f298c881A547D91ca4aA3C2AD7568C6777",
+    "offRamp": "0xC93218EB7B778bC0c13E5296140C8E4Fa1C440DA"
+  },
+  "before": {
+    "sourceBlock": 12217196,
+    "destinationBlock": 332910311,
+    "source": [
+      "1000000000000000000000",
+      "1000000000000000000000",
+      "1000000000000000000000"
+    ],
+    "destination": [
+      "0",
+      "0",
+      "0"
+    ],
+    "lockBox": "0",
+    "sourceSupply": "1000000000000000000000000",
+    "destinationSupply": "0",
+    "senderBalance": "0",
+    "receiverBalance": "0"
+  },
+  "after": {
+    "sourceBlock": 12217651,
+    "destinationBlock": 332926270,
+    "source": [
+      "990000000000000000000",
+      "990000000000000000000",
+      "990000000000000000000"
+    ],
+    "destination": [
+      "10000000000000000000",
+      "10000000000000000000",
+      "10000000000000000000"
+    ],
+    "lockBox": "30000000000000000000",
+    "sourceSupply": "1000000000000000000000000",
+    "destinationSupply": "30000000000000000000",
+    "senderBalance": "0",
+    "receiverBalance": "0"
+  },
+  "transfers": [
+    {
+      "lobId": 1,
+      "transactionId": "0x06a8529e7f7193371aecc9a88553e0356e1d1c3824ca581127c5329885f6a03f",
+      "status": "settled",
+      "sourceHash": "0x5a6113ba6d57b96c2e04f2d2f684ec0dfdede6764dd9191d8bb2c72bf9be7f7d",
+      "sourceBlock": 12217576,
+      "messageId": "0xfdf2d2fa4f51af0c62ab4ab7ecc96f5c22ad54005671041a79f765509d7dca47",
+      "ccipState": 2,
+      "destinationHash": "0xedd3ad09234893ab5716b18376bfa8448d57848a984d33b84529e9cf42b03e8b",
+      "destinationBlock": 332926211,
+      "settledAmount": "10000000000000000000",
+      "destinationVault": "0xe79Ca72158f0108d22947fAdeBA581519C760955",
+      "quotedFee": "331305350179104"
+    },
+    {
+      "lobId": 2,
+      "transactionId": "0xdbebe5d58335dc4f2eb5281b8f780fd902a0a7d323be3c83b66d9d167aa525ac",
+      "status": "settled",
+      "sourceHash": "0x7cc67655908c5bb1645bb288f20a119a8c87aeb1587484802e76ffbe81ab297a",
+      "sourceBlock": 12217577,
+      "messageId": "0x58958269da1698e8edd2dd2e3509ca8abff128abef9841e91f9c52bc1f94b1e9",
+      "ccipState": 2,
+      "destinationHash": "0x39d792602e14844e8bc53de020bf55c772687d58e193446143046a472111e07a",
+      "destinationBlock": 332926210,
+      "settledAmount": "10000000000000000000",
+      "destinationVault": "0x5180A98E9246caEfF05976A66002dF85F157aFce",
+      "quotedFee": "331305350179104"
+    },
+    {
+      "lobId": 3,
+      "transactionId": "0x6897ca74c7e347b43ac3a62c999ebf6a7c71f3ee3205c6470913fd9a8d5bf0e2",
+      "status": "settled",
+      "sourceHash": "0xca98db620388b4ac49b27e36ef86c0c97aebfc795b917ecda92f1f8726d5126b",
+      "sourceBlock": 12217578,
+      "messageId": "0x819185b16d1f768478727f37477f53af5bb2663d417b24d2cb53d2d06a4c61fd",
+      "ccipState": 2,
+      "destinationHash": "0x3f5223d4017fad41ad251265208219ae0d8a87fd102fd7470cb2c320c9f79615",
+      "destinationBlock": 332926212,
+      "settledAmount": "10000000000000000000",
+      "destinationVault": "0xc915888BF9D91de1fa620978202E901fbe4723B3",
+      "quotedFee": "331305350179104"
+    }
+  ]
+}
